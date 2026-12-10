@@ -1,0 +1,30 @@
+export const site = {
+  id: "qr-menu-demo",
+  name: "YOUR RESTAURANT",
+  logo: "",
+  defaultLanguage: "ru",
+  languages: ["ru", "kz", "en"],
+  theme: {
+    background: "/assets/milky-cream.webp",
+    ink: "#382f26",
+    muted: "#695846",
+    accent: "#765438",
+    surface: "rgba(255,255,255,.14)",
+    font: "Inter, sans-serif",
+    radius: "20px",
+    shadow: "0 8px 24px #6244260c",
+    rays: 0.15,
+  },
+  features: { grid: true, qr: true, lightRays: true },
+  contacts: { whatsapp: "", instagram: "", maps: "" },
+  // Set the final HTTPS menu URL before printing QR codes.
+  menuUrl: "",
+  about: {
+    ru: "Демонстрационный шаблон. Здесь будет история вашего заведения.",
+    kz: "Демонстрациялық үлгі. Мұнда мейрамханаңыз туралы ақпарат болады.",
+    en: "Demo template. Your restaurant story goes here.",
+  },
+  aboutImages: [],
+  address: {},
+  hours: {},
+};
