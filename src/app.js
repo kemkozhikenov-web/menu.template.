@@ -82,8 +82,19 @@ function render() {
   app.innerHTML = `<a class="skip" href="#content">${t("menu")}</a>
   <div class="shell">
     <header>
-      <div class="brand-row"><a class="brand" href="./">${site.logo ? `<img src="${e(site.logo)}" alt="${e(site.name)}">` : e(site.name)}</a>
-      <label class="language"><span class="sr-only">Language</span><select id="language">${readyLanguages.map((lang) => `<option value="${lang}" ${lang === language ? "selected" : ""}>${lang.toUpperCase()}</option>`).join("")}</select></label></div>
+      <div class="brand-row">
+        <div class="restaurant-profile">
+          <button class="profile-avatar" data-page="about" aria-label="${t("about")} · ${e(site.name)}">
+            <span class="profile-monogram" aria-hidden="true">${e(site.name.trim().split(/\s+/).slice(0, 2).map(word => Array.from(word)[0]).join(""))}</span>
+            ${site.logo ? `<img src="${e(site.logo)}" alt="">` : ""}
+          </button>
+          <div class="profile-info">
+            <a class="brand" href="./">${e(site.name)}</a>
+            <button class="profile-address" data-page="location">${e(localized(site.address) || t("profileAddress"))}<span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+        <label class="language"><span class="sr-only">Language</span><select id="language">${readyLanguages.map((lang) => `<option value="${lang}" ${lang === language ? "selected" : ""}>${lang.toUpperCase()}</option>`).join("")}</select></label>
+      </div>
       <nav class="pages" aria-label="${t("menu")}">${["menu", "about", "location", ...(promotions.length ? ["offers"] : [])].map((key) => `<button data-page="${key}" aria-current="${page === key ? "page" : "false"}">${t(key)}</button>`).join("")}</nav>
       <div class="contacts">${contact("WhatsApp", contacts.whatsapp, t("unset"))}${contact("Instagram", contacts.instagram, t("unset"))}${contact("2ГИС", contacts.maps, t("unset"))}</div>
       ${Object.values(contacts).some((value) => !value) ? `<p class="setup-note">${t("unset")}</p>` : ""}
@@ -101,8 +112,7 @@ function render() {
     }</main>
     <footer><span>${e(site.name)}</span>${site.features.qr ? `<button data-action="qr">${t("qr")} ↗</button>` : ""}</footer>
   </div>
-  <button class="back-top" data-action="top" aria-label="${t("top")}">↑</button>
-  <div class="choice-dock"><button data-action="cart"><span>${t("choice")} <b id="count">${count()}</b></span><strong id="total">${money(total())} <span aria-hidden="true">↗</span></strong></button></div>
+  <div class="choice-dock"><div class="dock-inner"><button data-action="cart"><span>${t("choice")} <b id="count">${count()}</b></span><strong id="total">${money(total())} <span aria-hidden="true">↗</span></strong></button><button class="back-top" data-action="top" aria-label="${t("top")}">↑</button></div></div>
   <dialog id="modal" aria-labelledby="modal-title"><button class="close" data-action="close" aria-label="${t("close")}">×</button><div id="modal-body"></div></dialog><p id="status" class="sr-only" role="status"></p>`;
   if (page === "menu") renderResults();
   document.querySelector("#modal").addEventListener("close", () => {
@@ -140,7 +150,7 @@ function renderResults() {
     ? visible
         .map(
           (category) =>
-            `<section class="menu-section" id="category-${e(category.id)}" data-category="${e(category.id)}"><div class="section-title"><h2>${e(localized(category.name))}</h2><span>${String(matched.filter((dish) => dish.category === category.id).length).padStart(2, "0")}</span></div><div class="dishes ${mode}">${matched
+            `<section class="menu-section" id="category-${e(category.id)}" data-category="${e(category.id)}"><div class="section-title"><h2>${e(localized(category.name))}</h2></div><div class="dishes ${mode}">${matched
               .filter((dish) => dish.category === category.id)
               .map(card)
               .join("")}</div></section>`,
@@ -158,7 +168,7 @@ function renderResults() {
             nav.offsetLeft -
             nav.clientWidth / 2 +
             button.clientWidth / 2,
-          behavior: "smooth",
+          behavior: scrollBehavior(),
         });
       }
       button.setAttribute("aria-current", String(active));

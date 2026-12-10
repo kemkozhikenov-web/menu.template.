@@ -419,7 +419,7 @@ h3 {
   pointer-events: none;
   padding: 12px 20px max(12px, env(safe-area-inset-bottom));
 }
-.choice-dock > button {
+.dock-inner > button[data-action="cart"] {
   pointer-events: auto;
   display: flex;
   align-items: center;
@@ -452,17 +452,28 @@ h3 {
 .choice-dock strong span {
   margin-left: 14px;
 }
+.dock-inner {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  max-width: 720px;
+  margin: auto;
+}
+.dock-inner > button[data-action="cart"] {
+  min-width: 0;
+  flex: 1;
+  margin: 0;
+}
 .back-top {
-  position: fixed;
-  bottom: 96px;
-  right: max(16px, calc((100vw - 880px) / 2));
-  z-index: 7;
-  background: #fffaf0d9;
-  box-shadow: var(--shadow);
-  border-radius: 50%;
-  height: 44px;
+  flex: 0 0 44px;
   width: 44px;
+  min-height: 60px;
   padding: 0;
+  border: 1px solid #fffaf280;
+  border-radius: 18px;
+  background: #fffaf0ed;
+  box-shadow: var(--shadow);
+  pointer-events: auto;
 }
 footer {
   display: flex;
@@ -774,7 +785,7 @@ textarea {
     padding-left: 12px;
     padding-right: 12px;
   }
-  .choice-dock > button {
+  .dock-inner > button[data-action="cart"] {
     padding: 13px 17px;
   }
   .section-title h2 {
@@ -854,4 +865,186 @@ textarea {
 /* Avoid automatic form zoom on mobile Safari. */
 @media (max-width: 600px) {
   .search-box input, .language select { font-size: 16px; }
+}
+
+/* A compact restaurant profile, ready for a client's identity and address. */
+.brand-row {
+  align-items: flex-start;
+  gap: 16px;
+  padding: 28px 0 24px;
+}
+.restaurant-profile {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+.profile-avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 76px;
+  width: 76px;
+  height: 76px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #fffaf0d9;
+  border-radius: 50%;
+  background: var(--background) center / cover;
+  box-shadow: inset 0 0 0 5px #ffffff24, 0 5px 18px #73563812;
+}
+.profile-monogram {
+  font-size: 22px;
+  letter-spacing: -1px;
+  font-weight: 450;
+  color: var(--accent);
+}
+.profile-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.profile-avatar img[hidden] {
+  display: none;
+}
+.profile-info {
+  min-width: 0;
+}
+.brand {
+  display: block;
+  font-size: 24px;
+  font-weight: 550;
+  letter-spacing: -.8px;
+  line-height: 1.25;
+}
+.profile-address {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 7px 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.profile-address span {
+  flex-shrink: 0;
+}
+.language {
+  flex-shrink: 0;
+}
+.language select {
+  background: #fffaf24d;
+  border-color: #79644d29;
+}
+.pages {
+  display: flex;
+  gap: 4px;
+  border: 1px solid #79644d22;
+  border-radius: 30px;
+  padding: 4px;
+  background: #fffaf21f;
+}
+.pages button {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 24px;
+  transition: background .25s, box-shadow .25s, transform .2s;
+}
+.pages button[aria-current=page] {
+  border-color: #fffaf2a6;
+  background: #fffaf296;
+  box-shadow: 0 3px 10px #7356380a;
+}
+.contacts {
+  gap: 8px;
+  margin-top: 12px;
+}
+.contacts .contact {
+  flex: 1;
+  justify-content: space-between;
+  border-radius: 16px;
+  background: #fffaf21a;
+}
+.setup-note {
+  font-size: 11px;
+  margin-top: 8px;
+}
+.menu-intro {
+  margin-top: 24px;
+}
+.menu-tools {
+  border-radius: 18px 18px 0 0;
+}
+.type-tabs {
+  margin: 0 8px;
+}
+.section-title {
+  gap: 18px;
+}
+.section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #79644d24;
+}
+.section-title h2 {
+  max-width: 85%;
+}
+.dish {
+  border: 1px solid #fffaf238;
+}
+@media (hover: hover) and (pointer: fine) {
+  .profile-address:hover {
+    transform: none;
+    box-shadow: none;
+    color: var(--ink);
+  }
+}
+@media (max-width: 600px) {
+  .brand-row {
+    gap: 10px;
+    padding: 22px 0 20px;
+  }
+  .restaurant-profile {
+    gap: 12px;
+  }
+  .profile-avatar {
+    flex-basis: 60px;
+    width: 60px;
+    height: 60px;
+  }
+  .profile-monogram {
+    font-size: 20px;
+  }
+  .brand {
+    font-size: 20px;
+    letter-spacing: -.6px;
+  }
+  .profile-address {
+    font-size: 11px;
+    gap: 6px;
+  }
+  .language select {
+    font-size: 16px;
+    padding: 8px 5px;
+    max-width: 64px;
+  }
+  .pages {
+    gap: 2px;
+  }
+  .pages button {
+    padding: 9px 5px;
+    font-size: 12px;
+  }
+  .contacts .contact {
+    padding: 10px;
+    gap: 5px;
+  }
 }

@@ -1,5 +1,6 @@
 const ru = {
   menu: "Меню",
+  profileAddress: "Адрес вашего заведения",
   about: "О нас",
   location: "Локация",
   offers: "Акции",
@@ -40,6 +41,7 @@ const ru = {
 };
 const en = {
   menu: "Menu",
+  profileAddress: "Your restaurant address",
   about: "About",
   location: "Location",
   offers: "Offers",
@@ -80,6 +82,7 @@ const en = {
 };
 const kz = {
   menu: "Мәзір",
+  profileAddress: "Мейрамханаңыздың мекенжайы",
   about: "Біз туралы",
   location: "Мекенжай",
   offers: "Ұсыныстар",

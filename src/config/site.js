@@ -1,6 +1,6 @@
 export const site = {
   id: "qr-menu-demo",
-  name: "YOUR RESTAURANT",
+  name: "Your Restaurant",
   logo: "",
   defaultLanguage: "ru",
   languages: ["ru", "kz", "en"],
