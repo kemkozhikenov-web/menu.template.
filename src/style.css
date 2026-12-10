@@ -15,7 +15,7 @@
 }
 body {
   margin: 0;
-  background: #f7eddf;
+  background: #051426;
   isolation: isolate;
 }
 body:before {
@@ -118,7 +118,7 @@ h3 {
 }
 .language select {
   background: transparent;
-  border: 1px solid #79644d40;
+  border: 1px solid #c0ddf940;
   border-radius: 24px;
   padding: 10px;
   min-height: 44px;
@@ -127,7 +127,7 @@ h3 {
 .pages {
   display: flex;
   gap: 14px;
-  border-bottom: 1px solid #79644d26;
+  border-bottom: 1px solid #c0ddf926;
 }
 .pages button {
   padding: 12px 4px;
@@ -152,7 +152,7 @@ h3 {
   min-height: 44px;
   padding: 10px 14px;
   font-size: 12px;
-  border: 1px solid #79644d24;
+  border: 1px solid #c0ddf924;
   border-radius: 30px;
 }
 .contact span {
@@ -178,7 +178,7 @@ h3 {
 }
 .view-switch {
   display: flex;
-  border: 1px solid #79644d2b;
+  border: 1px solid #c0ddf92b;
   border-radius: 24px;
   padding: 3px;
 }
@@ -189,17 +189,17 @@ h3 {
   font-size: 21px;
 }
 .view-switch button[aria-pressed="true"] {
-  background: #fff9efb3;
+  background: #d2e8ff32;
 }
 .search-box {
   display: flex;
   align-items: center;
-  border: 1px solid #79644d33;
+  border: 1px solid #c0ddf933;
   border-radius: 28px;
   padding: 0 16px;
   margin-bottom: 20px;
   gap: 10px;
-  background: #fffaf321;
+  background: #c8e9ff14;
 }
 .search-box > span {
   font-size: 26px;
@@ -219,12 +219,13 @@ h3 {
   position: sticky;
   top: 0;
   z-index: 5;
-  background: rgba(250, 240, 224, 0.92);
+  background: rgba(7, 24, 45, 0.66);
+  backdrop-filter: blur(7px);
   padding-top: 10px;
 }
 .type-tabs {
   display: flex;
-  border-bottom: 1px solid #79644d29;
+  border-bottom: 1px solid #c0ddf929;
 }
 .type-tabs button {
   flex: 1;
@@ -254,8 +255,9 @@ h3 {
   flex-shrink: 0;
 }
 .categories button[aria-current="true"] {
-  background: #fffaf1;
-  box-shadow: 0 3px 10px #6244260a;
+  background: #d7edff;
+  color: #102945;
+  box-shadow: 0 3px 10px #0108140a;
 }
 .menu-section {
   scroll-margin-top: 132px;
@@ -310,7 +312,7 @@ h3 {
   aspect-ratio: 1;
   flex-shrink: 0;
   overflow: hidden;
-  box-shadow: 0 4px 9px #7356380b;
+  box-shadow: 0 4px 9px #0108140b;
   transition:
     transform 0.25s,
     box-shadow 0.25s;
@@ -373,7 +375,7 @@ h3 {
 }
 .price {
   font-size: 12px;
-  background: #f8f1e499;
+  background: #a8c9ea24;
   padding: 5px 12px;
   border-radius: 25px;
   white-space: nowrap;
@@ -381,8 +383,9 @@ h3 {
 }
 .add {
   border-radius: 50%;
-  border: 1px solid #79644d45;
-  background: #fffcf4b3;
+  border: 1px solid #c0ddf945;
+  background: #d7edff;
+  color: #102945;
   width: 44px;
   height: 44px;
   padding: 0;
@@ -427,9 +430,9 @@ h3 {
   width: 100%;
   max-width: 720px;
   margin: auto;
-  background: #42382ef5;
+  background: #0b213bea;
   color: #fffaf1;
-  box-shadow: 0 8px 30px #3d302733;
+  box-shadow: 0 8px 30px #01081433;
   min-height: 60px;
   border-radius: 18px;
   padding: 15px 22px;
@@ -469,9 +472,9 @@ h3 {
   width: 44px;
   min-height: 60px;
   padding: 0;
-  border: 1px solid #fffaf280;
+  border: 1px solid #c0ddf940;
   border-radius: 18px;
-  background: #fffaf0ed;
+  background: #163653eb;
   box-shadow: var(--shadow);
   pointer-events: auto;
 }
@@ -481,7 +484,7 @@ footer {
   justify-content: space-between;
   margin-top: 40px;
   padding-top: 18px;
-  border-top: 1px solid #79644d26;
+  border-top: 1px solid #c0ddf926;
   gap: 12px;
   font-size: 10px;
   letter-spacing: 1px;
@@ -513,9 +516,9 @@ footer button {
   text-align: center;
 }
 dialog {
-  border: 1px solid #fff8ed;
-  box-shadow: 0 24px 80px #493b3438;
-  background: #fbf3e8;
+  border: 1px solid #c0ddf940;
+  box-shadow: 0 24px 80px #01081438;
+  background: #102945;
   color: var(--ink);
   border-radius: 26px;
   padding: 32px;
@@ -526,7 +529,7 @@ dialog {
   overscroll-behavior: contain;
 }
 dialog::backdrop {
-  background: #332a2555;
+  background: #030c1955;
 }
 dialog[open] {
   animation: sheet 0.25s ease-out;
@@ -538,7 +541,7 @@ body:has(dialog[open]) {
   position: sticky;
   top: 0;
   float: right;
-  background: #f0e4d5f5;
+  background: #244663;
   border-radius: 50%;
   width: 44px;
   padding: 0;
@@ -567,7 +570,7 @@ body:has(dialog[open]) {
   align-items: center;
   justify-content: center;
   background: var(--accent);
-  color: #fffaf0;
+  color: #08182a;
   min-height: 48px;
   border-radius: 14px;
   padding: 13px 20px;
@@ -581,7 +584,7 @@ body:has(dialog[open]) {
   align-items: center;
   padding: 20px 0;
   gap: 10px;
-  border-bottom: 1px solid #79644d25;
+  border-bottom: 1px solid #c0ddf925;
 }
 .cart-row strong {
   font-size: 14px;
@@ -596,7 +599,7 @@ body:has(dialog[open]) {
   gap: 4px;
 }
 .stepper button {
-  border: 1px solid #79644d30;
+  border: 1px solid #c0ddf930;
   border-radius: 50%;
   width: 44px;
   padding: 0;
@@ -644,7 +647,7 @@ textarea {
   top: 5px;
   left: 5px;
   z-index: 30;
-  background: white;
+  background: #102945;
   padding: 12px;
 }
 .light-rays {
@@ -653,15 +656,14 @@ textarea {
   z-index: -1;
   pointer-events: none;
   opacity: var(--rays);
-  background: linear-gradient(
-    116deg,
-    transparent 30%,
-    #fff9dc 36%,
-    transparent 44%,
-    transparent 60%,
-    #fff4ce 63%,
-    transparent 70%
+  background: conic-gradient(
+    from 80deg at 12% 0%,
+    transparent 4deg, #9fe4ff 11deg, transparent 20deg,
+    #55b9eb 31deg, transparent 44deg, #8bd8ff 54deg,
+    transparent 72deg
   );
+  mask-image: linear-gradient(#000, transparent 85%);
+  transform-origin: 12% 0%;
   animation: rays 18s ease-in-out infinite alternate;
 }
 .no-rays .light-rays {
@@ -677,7 +679,8 @@ textarea {
 }
 @keyframes rays {
   to {
-    opacity: calc(var(--rays) * 0.4);
+    opacity: calc(var(--rays) * 0.45);
+    transform: rotate(9deg);
   }
 }
 @keyframes sheet {
@@ -694,7 +697,7 @@ textarea {
   button:hover:not(:disabled),
   a.contact:hover {
     transform: translateY(-2px);
-    box-shadow: 0 5px 12px #62442612;
+    box-shadow: 0 5px 12px #01081412;
   }
   .dish-open:hover {
     box-shadow: none;
@@ -702,7 +705,7 @@ textarea {
   }
   .dish-open:hover .photo {
     transform: translateY(-5px);
-    box-shadow: 0 12px 20px #62442624;
+    box-shadow: 0 12px 20px #01081424;
   }
 }
 @media (max-width: 600px) {
@@ -848,6 +851,13 @@ textarea {
   dialog::backdrop {
     background: white;
   }
+  dialog[open] {
+    background: white;
+    color: #111;
+  }
+  #modal-body p {
+    color: #111;
+  }
   #qr-image {
     width: 90mm;
     margin: auto;
@@ -888,10 +898,10 @@ textarea {
   height: 76px;
   padding: 0;
   overflow: hidden;
-  border: 1px solid #fffaf0d9;
+  border: 1px solid #c0ddf97a;
   border-radius: 50%;
   background: var(--background) center / cover;
-  box-shadow: inset 0 0 0 5px #ffffff24, 0 5px 18px #73563812;
+  box-shadow: inset 0 0 0 5px #ffffff24, 0 5px 18px #01081412;
 }
 .profile-monogram {
   font-size: 22px;
@@ -939,16 +949,17 @@ textarea {
   flex-shrink: 0;
 }
 .language select {
-  background: #fffaf24d;
-  border-color: #79644d29;
+  color-scheme: dark;
+  background: #c8e9ff19;
+  border-color: #c0ddf929;
 }
 .pages {
   display: flex;
   gap: 4px;
-  border: 1px solid #79644d22;
+  border: 1px solid #c0ddf922;
   border-radius: 30px;
   padding: 4px;
-  background: #fffaf21f;
+  background: #c8e9ff14;
 }
 .pages button {
   flex: 1;
@@ -958,9 +969,9 @@ textarea {
   transition: background .25s, box-shadow .25s, transform .2s;
 }
 .pages button[aria-current=page] {
-  border-color: #fffaf2a6;
-  background: #fffaf296;
-  box-shadow: 0 3px 10px #7356380a;
+  border-color: #d2e8ff70;
+  background: #c8e9ff33;
+  box-shadow: 0 3px 10px #0108140a;
 }
 .contacts {
   gap: 8px;
@@ -970,7 +981,7 @@ textarea {
   flex: 1;
   justify-content: space-between;
   border-radius: 16px;
-  background: #fffaf21a;
+  background: #c8e9ff13;
 }
 .setup-note {
   font-size: 11px;
@@ -992,13 +1003,13 @@ textarea {
   content: "";
   flex: 1;
   height: 1px;
-  background: #79644d24;
+  background: #c0ddf924;
 }
 .section-title h2 {
   max-width: 85%;
 }
 .dish {
-  border: 1px solid #fffaf238;
+  border: 1px solid #c0ddf931;
 }
 @media (hover: hover) and (pointer: fine) {
   .profile-address:hover {

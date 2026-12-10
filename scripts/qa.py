@@ -65,7 +65,7 @@ with sync_playwright() as api:
     page.locator(".pages [data-page=location]").click()
     expect(page.locator(".info")).to_contain_text("Адрес появится")
     page.locator("[data-action=qr]").click()
-    expect(page.locator("dialog")).to_contain_text("HTTPS")
+    expect(page.locator("dialog")).to_contain_text("Обсудим с вами адрес меню")
     page.keyboard.press("Escape")
     page.locator("[data-page=menu]").click()
     page.emulate_media(reduced_motion="reduce")
