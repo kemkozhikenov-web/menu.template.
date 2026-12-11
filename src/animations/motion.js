@@ -7,8 +7,12 @@ export function configureMotion(enabled) {
 export function observeMenu(onActive) {
   const observer = new IntersectionObserver(
     (entries) => {
-      for (const entry of entries)
-        if (entry.isIntersecting) entry.target.classList.add("revealed");
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("revealed");
+          observer.unobserve(entry.target);
+        }
+      }
     },
     { threshold: 0.03 },
   );
@@ -24,10 +28,19 @@ export function observeMenu(onActive) {
         .at(-1) ?? sections[0];
     if (active) onActive(active.dataset.category);
   };
-  window.addEventListener("scroll", update, { passive: true });
+  let pendingFrame = 0;
+  const scheduleUpdate = () => {
+    if (pendingFrame) return;
+    pendingFrame = requestAnimationFrame(() => {
+      pendingFrame = 0;
+      update();
+    });
+  };
+  window.addEventListener("scroll", scheduleUpdate, { passive: true });
   update();
   return () => {
     observer.disconnect();
-    window.removeEventListener("scroll", update);
+    window.removeEventListener("scroll", scheduleUpdate);
+    cancelAnimationFrame(pendingFrame);
   };
 }

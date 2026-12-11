@@ -68,6 +68,26 @@ with sync_playwright() as api:
     expect(page.locator("dialog")).to_contain_text("Обсудим с вами адрес меню")
     page.keyboard.press("Escape")
     page.locator("[data-page=menu]").click()
+    # The ambient layer must stay aligned throughout its animation and scrolling.
+    for width, height in ((320,700),(390,844),(430,900),(844,390),(1440,900)):
+        page.set_viewport_size({"width":width,"height":height})
+        for time in (0,9000,18000):
+            state = page.evaluate("""time => {
+                const rays = document.querySelector('.light-rays');
+                const animation = rays.getAnimations()[0];
+                animation.pause();
+                animation.currentTime = time;
+                const rect = rays.getBoundingClientRect();
+                return {left:rect.left, right:rect.right, width:innerWidth,
+                    pageWidth:document.documentElement.scrollWidth,
+                    transform:getComputedStyle(rays).transform};
+            }""", time)
+            assert state["left"] == 0 and state["right"] == state["width"], state
+            assert state["pageWidth"] <= state["width"], state
+            assert state["transform"] == "none", state
+        page.evaluate("scrollTo({top:1000,behavior:'instant'})")
+        assert page.evaluate("getComputedStyle(document.body,'::before').position") == "fixed"
+        page.evaluate("scrollTo({top:0,behavior:'instant'})")
     page.emulate_media(reduced_motion="reduce")
     assert page.locator(".light-rays").evaluate("(el)=>getComputedStyle(el).display") == "none"
     # Old and malformed saved data must not break the menu.

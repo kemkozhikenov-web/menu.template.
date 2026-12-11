@@ -13,8 +13,13 @@
 * {
   box-sizing: border-box;
 }
+html {
+  overflow-x: clip;
+}
 body {
   margin: 0;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
   background: #051426;
   isolation: isolate;
 }
@@ -22,8 +27,12 @@ body:before {
   content: "";
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  bottom: auto;
   z-index: -2;
-  background: var(--background) center/cover;
+  background: var(--background) center/cover no-repeat;
   pointer-events: none;
 }
 button,
@@ -652,7 +661,8 @@ textarea {
 }
 .light-rays {
   position: fixed;
-  inset: -10%;
+  inset: 0;
+  clip-path: inset(0);
   z-index: -1;
   pointer-events: none;
   opacity: var(--rays);
@@ -663,7 +673,6 @@ textarea {
     transparent 72deg
   );
   mask-image: linear-gradient(#000, transparent 85%);
-  transform-origin: 12% 0%;
   animation: rays 18s ease-in-out infinite alternate;
 }
 .no-rays .light-rays {
@@ -680,7 +689,6 @@ textarea {
 @keyframes rays {
   to {
     opacity: calc(var(--rays) * 0.45);
-    transform: rotate(9deg);
   }
 }
 @keyframes sheet {
