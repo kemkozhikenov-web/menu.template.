@@ -3,6 +3,7 @@ export const site = {
   name: "Паша заведение",
   designer: { name: "Кемель Кожкенов", role: "Web Design" },
   logo: "",
+  initials: "ВЫ",
   defaultLanguage: "ru",
   languages: ["ru", "kz", "en"],
   theme: {
