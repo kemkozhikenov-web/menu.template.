@@ -82,10 +82,11 @@ function render() {
   app.innerHTML = `<a class="skip" href="#content">${t("menu")}</a>
   <div class="shell">
     <header>
+      ${site.designer?.name ? `<p class="designer-signature"><span>${e(site.designer.name)}</span>${site.designer.role ? `<span class="designer-role">${e(site.designer.role)}</span>` : ""}</p>` : ""}
       <div class="brand-row">
         <div class="restaurant-profile">
           <button class="profile-avatar" data-page="about" aria-label="${t("about")} · ${e(site.name)}">
-            <span class="profile-monogram" aria-hidden="true">${e(site.name.trim().split(/\s+/).slice(0, 2).map(word => Array.from(word)[0]).join(""))}</span>
+            <span class="profile-monogram" aria-hidden="true">${e(site.name.trim().split(/\s+/).slice(0, 2).map(word => Array.from(word)[0]?.toLocaleUpperCase()).join(""))}</span>
             ${site.logo ? `<img src="${e(site.logo)}" alt="">` : ""}
           </button>
           <div class="profile-info">

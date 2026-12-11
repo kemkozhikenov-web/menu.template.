@@ -1059,3 +1059,25 @@ textarea {
     gap: 5px;
   }
 }
+
+.designer-signature {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding-top: 18px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: .2px;
+}
+.designer-role {
+  font-size: 9px;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  border-left: 1px solid #c0ddf940;
+  padding-left: 10px;
+}
+.designer-signature + .brand-row {
+  padding-top: 16px;
+}

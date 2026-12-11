@@ -1,6 +1,7 @@
 export const site = {
   id: "qr-menu-demo",
-  name: "Your Restaurant",
+  name: "Паша заведение",
+  designer: { name: "Кемель Кожкенов", role: "Web Design" },
   logo: "",
   defaultLanguage: "ru",
   languages: ["ru", "kz", "en"],
