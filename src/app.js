@@ -82,7 +82,7 @@ function render() {
   app.innerHTML = `<a class="skip" href="#content">${t("menu")}</a>
   <div class="shell">
     <header>
-      ${site.designer?.name ? `<p class="designer-signature"><span>${e(site.designer.name)}</span>${site.designer.role ? `<span class="designer-role">${e(site.designer.role)}</span>` : ""}</p>` : ""}
+      ${site.designer?.name ? `<p class="designer-signature"><span>${e(site.designer.name)}</span>${site.designer.role ? `<span class="designer-role">${e(site.designer.role)}</span>` : ""}${site.designer.tagline ? `<span class="designer-tagline">${e(site.designer.tagline)}</span>` : ""}</p>` : ""}
       <div class="brand-row">
         <div class="restaurant-profile">
           <button class="profile-avatar" data-page="about" aria-label="${t("about")} · ${e(site.name)}">

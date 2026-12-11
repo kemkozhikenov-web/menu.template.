@@ -1066,18 +1066,27 @@ textarea {
   align-items: baseline;
   gap: 4px 10px;
   padding-top: 18px;
-  color: var(--muted);
-  font-size: 11px;
+  color: #f5fbff;
+  font-weight: 550;
+  font-size: 13px;
   line-height: 1.5;
   letter-spacing: .2px;
 }
 .designer-role {
   font-size: 9px;
   letter-spacing: 1.1px;
-  text-transform: uppercase;
-  border-left: 1px solid #c0ddf940;
+  color: #b8e9ff;
+  border-left: 1px solid #c0ddf970;
   padding-left: 10px;
 }
 .designer-signature + .brand-row {
   padding-top: 16px;
+}
+
+.designer-tagline {
+  flex-basis: 100%;
+  color: #d6efff;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .1px;
 }
